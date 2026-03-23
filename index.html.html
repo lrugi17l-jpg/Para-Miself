@@ -1,0 +1,304 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Miself 💚</title>
+
+<style>
+body{
+  margin:0;
+  background:linear-gradient(180deg,#020617,#0f172a);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  font-family:'Segoe UI',sans-serif;
+  color:white;
+  overflow:hidden;
+}
+
+.container{
+  position:relative;
+  width:360px;
+  height:640px;
+  overflow:hidden;
+}
+
+.start{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  font-size:50px;
+  cursor:pointer;
+  z-index:999;
+}
+.start.open{
+  transform:scale(0);
+  opacity:0;
+}
+
+#fallContainer{
+  position:absolute;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+.fall{
+  position:absolute;
+  top:-50px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{ transform:translateY(700px); opacity:0; }
+}
+
+.side{
+  position:absolute;
+  top:0;
+  width:90px;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-around;
+  align-items:center;
+}
+.left{ left:0; }
+.right{ right:0; }
+
+.photo{
+  width:70px;
+  height:100px;
+  border-radius:12px;
+  opacity:0;
+  transform:scale(.8);
+  transition:1s;
+}
+
+.text{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:55%;
+  opacity:0;
+  text-align:center;
+}
+
+.counter{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  text-align:center;
+  font-size:13px;
+  color:#4ade80;
+  opacity:0;
+}
+
+.finalScreen{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#020617;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+}
+.finalScreen.show{ opacity:1; }
+
+.heart{
+  font-size:90px;
+  animation:beat 1s infinite;
+}
+@keyframes beat{
+  50%{transform:scale(1.2);}
+}
+
+.finalText{
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+#finalMessage{
+  text-align:center;
+  padding:10px;
+}
+
+#finalGallery{
+  display:none;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+
+#finalGallery img{
+  width:60px;
+  height:90px;
+  border-radius:10px;
+}
+
+video{
+  display:none;
+  width:80%;
+  border-radius:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="start" onclick="startAnim()">🌸</div>
+
+<div id="fallContainer"></div>
+
+<div class="side left">
+  <img class="photo" src="foto1.jpg">
+  <img class="photo" src="foto2.jpg">
+  <img class="photo" src="foto3.jpg">
+  <img class="photo" src="foto4.jpg">
+  <img class="photo" src="foto5.jpg">
+</div>
+
+<div class="side right">
+  <img class="photo" src="foto6.jpg">
+  <img class="photo" src="foto7.jpg">
+  <img class="photo" src="foto8.jpg">
+  <img class="photo" src="foto9.jpg">
+  <img class="photo" src="foto10.jpg">
+</div>
+
+<audio id="music">
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="text" id="text">
+Tu sonrisa tiene algo que me calma,<br>
+como si el mundo bajara la voz…<br>
+y en ese gesto tuyo tan único<br>
+encuentro un lugar que ya es de los dos 💚<br><br>
+No lo tomes a mal, pero te subestimas demasiado y tus miedos no te dejan ver la verdad. Eres una mujer maravillosa, hermosa y gentil. Gracias por llegar a mi vida.<br><br>
+Te contaré un secreto: solo con el corazón se puede ver claramente.
+</div>
+
+<div class="counter" id="counter"></div>
+
+<div class="finalScreen" id="finalScreen">
+  <div class="finalText" id="finalTitle">Je t'aime</div>
+  <div class="heart">❤️</div>
+
+  <div id="finalMessage"></div>
+  <div id="finalGallery"></div>
+
+  <video id="video1" src="video1.mp4"></video>
+  <video id="video2" src="video2.mp4"></video>
+  <video id="video3" src="video3.mp4"></video>
+  <video id="video4" src="video4.mp4"></video>
+  <video id="video5" src="video5.mp4"></video>
+  <video id="video6" src="video6.mp4"></video>
+</div>
+
+</div>
+
+<script>
+let music;
+
+function startAnim(){
+  document.querySelector('.start').classList.add('open');
+
+  music = document.getElementById('music');
+  music.currentTime = 0;
+  music.play();
+
+  document.querySelectorAll('.photo').forEach((p,i)=>{
+    setTimeout(()=>{ p.style.opacity=1; },i*200);
+  });
+
+  setTimeout(()=>text.style.opacity=1,1000);
+  setTimeout(showFinal,30000);
+
+  createEffects();
+}
+
+function showFinal(){
+  finalScreen.classList.add('show');
+  setTimeout(explodeHeart,10000);
+}
+
+function explodeHeart(){
+  document.querySelector('.heart').style.display='none';
+  document.getElementById('finalTitle').style.display='none';
+
+  finalMessage.innerHTML=`
+  Jamás me cansaré de recordarte lo valiosa que eres y lo importante que significas para mí.<br><br>
+  Yo te elegiría a ti en cien vidas, en cien mundos, en cualquier versión de la realidad; te encontraría y te volvería a elegir. 💚
+  `;
+
+  setTimeout(()=>{
+    finalGallery.style.display='flex';
+
+    ['foto11.jpg','foto12.jpg','foto13.jpg','foto14.jpg','foto15.jpg']
+    .forEach(src=>{
+      let img=document.createElement('img');
+      img.src=src;
+      finalGallery.appendChild(img);
+    });
+  },2000);
+
+  setTimeout(startVideos,6000);
+}
+
+function startVideos(){
+  finalGallery.style.display='none';
+  finalMessage.style.display='none';
+
+  playSequence(['video1','video2','video3','video4','video5','video6']);
+}
+
+function playSequence(list){
+  let i=0;
+
+  function playNext(){
+    if(i>0) document.getElementById(list[i-1]).style.display='none';
+
+    if(i<list.length){
+      let vid=document.getElementById(list[i]);
+      vid.style.display='block';
+      vid.play();
+
+      vid.onended=()=>{
+        i++;
+        playNext();
+      };
+    }else{
+      finalMessage.style.display='block';
+      finalMessage.innerHTML="Intercambio equivalente 🔒";
+    }
+  }
+
+  playNext();
+}
+
+function createEffects(){
+  const container = document.getElementById('fallContainer');
+  const emojis = ['🌸','💚','💍'];
+
+  setInterval(()=>{
+    const f=document.createElement('div');
+    f.className='fall';
+    f.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+    f.style.left=Math.random()*100+'%';
+    f.style.animationDuration=(4+Math.random()*4)+'s';
+    container.appendChild(f);
+    setTimeout(()=>f.remove(),8000);
+  },250);
+}
+</script>
+
+</body>
+</html>
